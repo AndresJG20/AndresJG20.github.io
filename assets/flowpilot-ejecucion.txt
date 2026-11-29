@@ -1,0 +1,42 @@
+POST /workflows  → HTTP 201
+{"id": 1}
+
+POST /tasks  → HTTP 201
+{"id": 1}
+
+POST /runs · primera ejecución  → HTTP 200
+{"queued": 2, "sent": 2, "retried": 0, "failed": 0}
+
+POST /runs · segunda ejecución  → HTTP 200
+{"queued": 0, "sent": 0, "retried": 0, "failed": 0}
+
+GET /events → HTTP 200
+  id=2  etapa=2  estado=SENT  intentos=1
+  id=1  etapa=1  estado=SENT  intentos=1
+
+POST /tasks/1/complete  → HTTP 200
+{"completed": true}
+
+Eventos (respuesta completa):
+[
+  {
+    "id": 2,
+    "task_id": 1,
+    "stage": 2,
+    "payload": "{\"task_id\": 1, \"owner\": \"demo@example.test\", \"title\": \"Revisi\\u00f3n de solicitud\", \"stage\": 2}",
+    "state": "SENT",
+    "attempts": 1,
+    "available_at": "2026-11-27T03:04:45.986479+00:00",
+    "error": null
+  },
+  {
+    "id": 1,
+    "task_id": 1,
+    "stage": 1,
+    "payload": "{\"task_id\": 1, \"owner\": \"demo@example.test\", \"title\": \"Revisi\\u00f3n de solicitud\", \"stage\": 1}",
+    "state": "SENT",
+    "attempts": 1,
+    "available_at": "2026-11-27T03:04:45.986479+00:00",
+    "error": null
+  }
+]
